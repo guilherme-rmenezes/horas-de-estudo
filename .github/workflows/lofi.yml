@@ -21,17 +21,14 @@ jobs:
       - name: Descobrir a live atual do canal
         id: live
         run: |
-          CANAL="UCSJ4gkVC6NrvII8umztf0Ow"
-          html=$(curl -sL --max-time 30 \
-            -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36" \
-            -H "Accept-Language: en-US,en;q=0.9" \
-            -b "CONSENT=YES+1; SOCS=CAI" \
-            "https://www.youtube.com/channel/${CANAL}/live")
-          id=$(printf '%s' "$html" | grep -oE 'rel="canonical" href="https://www\.youtube\.com/watch\?v=[A-Za-z0-9_-]{11}"' | head -1 | grep -oE '[A-Za-z0-9_-]{11}"$' | tr -d '"')
-          if printf '%s' "$html" | grep -q '"isLive":true'; then live=1; else live=0; fi
-          echo "id=$id live=$live"
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-          echo "live=$live" >> "$GITHUB_OUTPUT"
+          if id=$(python3 scripts/lofi_live.py); then
+            echo "id=$id" >> "$GITHUB_OUTPUT"
+            echo "live=1" >> "$GITHUB_OUTPUT"
+            echo "Live encontrada: $id"
+          else
+            echo "live=0" >> "$GITHUB_OUTPUT"
+            echo "Nenhuma live encontrada, mantendo o arquivo atual"
+          fi
 
       - name: Gravar lofi.json se mudou
         if: steps.live.outputs.id != '' && steps.live.outputs.live == '1'
