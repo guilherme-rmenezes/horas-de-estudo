@@ -20,11 +20,15 @@
     </div>
   </div>
   <div class="lofi-panel" id="lofiPanel" hidden>
-    <div class="lofi-frame-wrap">
-      <iframe id="lofiFrame" title="Lofi Girl ao vivo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    <div class="lofi-bar">
+      <span class="lofi-title">Lofi Girl ao vivo</span>
+      <button type="button" class="lofi-btn" id="lofiPlay">Pausar</button>
+      <button type="button" class="lofi-btn" id="lofiClose">Fechar</button>
     </div>
-    <a class="lofi-link" href="https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live" target="_blank" rel="noopener noreferrer">Não carregou? Abrir a transmissão atual no YouTube</a>
-    <button type="button" class="lofi-close" id="lofiClose">Fechar player</button>
+    <div class="lofi-frame-wrap" aria-hidden="true">
+      <iframe id="lofiFrame" title="Lofi Girl ao vivo (áudio)" allow="autoplay; encrypted-media"></iframe>
+    </div>
+    <a class="lofi-link" href="https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live" target="_blank" rel="noopener noreferrer">Sem áudio? Abrir a transmissão atual no YouTube</a>
   </div>
   <div id="warn" class="banner" hidden>Este navegador bloqueou o armazenamento local. Os dados valem só até fechar a página. Use o backup abaixo para não perder o histórico.</div>
 

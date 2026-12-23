@@ -513,21 +513,32 @@ function updateHeaderClock(){
 updateHeaderClock();
 setInterval(updateHeaderClock,1000);
 
-/* ---------- Lofi ao vivo ---------- */
+/* ---------- Lofi ao vivo (somente áudio) ---------- */
 var LOFI_VIDEO_ID='rFZHOHl-L8A';
-var LOFI_SRC='https://www.youtube.com/embed/'+LOFI_VIDEO_ID+'?autoplay=1';
+var LOFI_SRC='https://www.youtube.com/embed/'+LOFI_VIDEO_ID+'?autoplay=1&controls=0&enablejsapi=1&playsinline=1';
+var lofiPlaying=false;
+function lofiCmd(fn){
+  var w=$('lofiFrame').contentWindow;
+  if(w) w.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*');
+}
 function openLofi(){
   $('lofiFrame').src=LOFI_SRC;
   $('lofiPanel').hidden=false;
   $('lofiToggle').setAttribute('aria-expanded','true');
+  lofiPlaying=true;$('lofiPlay').textContent='Pausar';
 }
 function closeLofi(){
   $('lofiFrame').src='';
   $('lofiPanel').hidden=true;
   $('lofiToggle').setAttribute('aria-expanded','false');
+  lofiPlaying=false;
 }
 $('lofiToggle').addEventListener('click',function(){
   if($('lofiPanel').hidden) openLofi(); else closeLofi();
+});
+$('lofiPlay').addEventListener('click',function(){
+  if(lofiPlaying){lofiCmd('pauseVideo');lofiPlaying=false;$('lofiPlay').textContent='Tocar';}
+  else{lofiCmd('playVideo');lofiPlaying=true;$('lofiPlay').textContent='Pausar';}
 });
 $('lofiClose').addEventListener('click',closeLofi);
 })();
