@@ -512,4 +512,22 @@ function updateHeaderClock(){
 }
 updateHeaderClock();
 setInterval(updateHeaderClock,1000);
+
+/* ---------- Lofi ao vivo ---------- */
+var LOFI_CHANNEL_ID='UCSJ4gkVC6NrvII8umztf0Ow';
+var LOFI_SRC='https://www.youtube.com/embed/live_stream?channel='+LOFI_CHANNEL_ID+'&autoplay=1';
+function openLofi(){
+  $('lofiFrame').src=LOFI_SRC;
+  $('lofiPanel').hidden=false;
+  $('lofiToggle').setAttribute('aria-expanded','true');
+}
+function closeLofi(){
+  $('lofiFrame').src='';
+  $('lofiPanel').hidden=true;
+  $('lofiToggle').setAttribute('aria-expanded','false');
+}
+$('lofiToggle').addEventListener('click',function(){
+  if($('lofiPanel').hidden) openLofi(); else closeLofi();
+});
+$('lofiClose').addEventListener('click',closeLofi);
 })();

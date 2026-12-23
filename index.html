@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Horas de estudo</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -13,7 +14,16 @@
 <div class="wrap">
   <div class="topbar">
     <p class="brand">Horas de estudo</p>
-    <time class="live-clock" id="liveClock" aria-live="off"></time>
+    <div class="topbar-right">
+      <button type="button" id="lofiToggle" class="lofi-toggle" aria-expanded="false" aria-controls="lofiPanel">🎧 Lofi</button>
+      <time class="live-clock" id="liveClock" aria-live="off"></time>
+    </div>
+  </div>
+  <div class="lofi-panel" id="lofiPanel" hidden>
+    <div class="lofi-frame-wrap">
+      <iframe id="lofiFrame" title="Lofi Girl ao vivo" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <button type="button" class="lofi-close" id="lofiClose">Fechar player</button>
   </div>
   <div id="warn" class="banner" hidden>Este navegador bloqueou o armazenamento local. Os dados valem só até fechar a página. Use o backup abaixo para não perder o histórico.</div>
 

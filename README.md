@@ -1,6 +1,6 @@
 # Horas de Estudo
 
-Tracker de horas de estudo por matéria, com timer, registro manual, sistema de progressão gamificado e gráfico de evolução. Aplicação de página única, sem backend e sem dependências externas, com os dados persistidos em `localStorage`.
+Tracker de horas de estudo por matéria, com timer, registro manual, sistema de progressão gamificado e gráfico de evolução. Aplicação de página única, sem backend e sem dependências externas, com os dados persistidos em "localStorage".
 
 Acesse em: https://guilherme-rmenezes.github.io/horas-de-estudo/
 
@@ -17,7 +17,7 @@ Acesse em: https://guilherme-rmenezes.github.io/horas-de-estudo/
 
 ## Funcionalidades
 
-- Timer com precisão baseada em timestamp (`Date.now()`), não em contagem incremental por `setInterval`, o que evita atraso quando a aba fica em segundo plano
+- Timer com precisão baseada em timestamp ("Date.now()"), não em contagem incremental por "setInterval", o que evita atraso quando a aba fica em segundo plano
 - Registro manual de sessões já estudadas, com data, horas e minutos
 - Cadastro de matérias com nome e cor escolhidos pelo usuário
 - Progressão gamificada, com nível geral e nível por matéria
@@ -33,39 +33,38 @@ Por matéria, o nível é calculado em blocos fixos de 10 horas, com uma nomencl
 
 O perfil geral não tem nomenclatura nem ranking, apenas um contador de nível simples: cada hora estudada, somando todas as matérias, equivale a 1 nível. Com 100 horas acumuladas, por exemplo, o total mostra 4 dias e 4 horas, e o nível geral marca 100.
 
-A função `tier(nivel)` traduz o índice do nível acumulado de uma matéria em nome e cor da etapa correspondente. O nível geral do perfil é calculado de forma separada, sem passar por essa função.
+A função "tier(nivel)" traduz o índice do nível acumulado de uma matéria em nome e cor da etapa correspondente. O nível geral do perfil é calculado de forma separada, sem passar por essa função.
 
 ## Armazenamento de dados
 
-Os dados ficam apenas no `localStorage` do navegador, sob uma única chave, sem qualquer comunicação com servidor. Uma função `normalize()` sanitiza o conteúdo lido a cada carregamento, descartando entradas malformadas e garantindo que a estrutura mínima (matérias, sessões, timer) sempre exista, mesmo diante de dado corrompido.
+Os dados ficam apenas no "localStorage" do navegador, sob uma única chave, sem qualquer comunicação com servidor. Uma função "normalize()" sanitiza o conteúdo lido a cada carregamento, descartando entradas malformadas e garantindo que a estrutura mínima (matérias, sessões, timer) sempre exista, mesmo diante de dado corrompido.
 
-Como o `localStorage` é isolado por navegador e por aparelho, o backup entre dispositivos é feito por um código gerado a partir do próprio estado (matérias e sessões), codificado em Base64. O código pode ser mesclado (sessões novas por identificador, sem duplicar) ou usado para substituir todo o histórico local.
+Como o "localStorage" é isolado por navegador e por aparelho, o backup entre dispositivos é feito por um código gerado a partir do próprio estado (matérias e sessões), codificado em Base64. O código pode ser mesclado (sessões novas por identificador, sem duplicar) ou usado para substituir todo o histórico local.
 
 ## Arquitetura e organização do código
 
-Um único arquivo `index.html`, mais `style.css` e `script.js`, sem framework e sem etapa de build. O código-fonte é o que roda em produção.
+Um único arquivo "index.html", mais "style.css" e "script.js", sem framework e sem etapa de build. O código-fonte é o que roda em produção.
 
-```
-index.html   marcação semântica das seções (registro, matérias, gráfico, histórico, backup)
-style.css    design tokens, temas claro/escuro, componentes visuais
-script.js    módulo único (IIFE) contendo:
-               - modelo de dados (objeto de estado S: matérias, sessões, timer)
-               - normalize() e validEntry() para sanitização
-               - tier() e as funções de cálculo de progressão
-               - funções de renderização (renderHero, renderSubjects, renderChart, renderHistory)
-               - geração do gráfico como SVG via template string, sem biblioteca de charts
-               - rotinas de backup (codificação/decodificação Base64)
-```
+    index.html   marcação semântica das seções (registro, matérias, gráfico, histórico, backup)
+    style.css    design tokens, temas claro/escuro, componentes visuais
+    script.js    módulo único (IIFE) contendo:
+                   - modelo de dados (objeto de estado S: matérias, sessões, timer)
+                   - normalize() e validEntry() para sanitização
+                   - tier() e as funções de cálculo de progressão
+                   - funções de renderização (renderHero, renderSubjects, renderChart, renderHistory)
+                   - geração do gráfico como SVG via template string, sem biblioteca de charts
+                   - rotinas de backup (codificação/decodificação Base64)
+
 
 Cada sessão de estudo é tratada como um registro imutável; os totais são sempre recalculados a partir da lista de sessões, nunca mantidos em um contador separado.
 
 ## Como rodar localmente
 
-Baixe os três arquivos (`index.html`, `style.css`, `script.js`) mantendo a mesma pasta, e abra o `index.html` direto no navegador. Não há build, não há dependência de rede e não há necessidade de servidor HTTP.
+Baixe os três arquivos ("index.html", "style.css", "script.js") mantendo a mesma pasta, e abra o "index.html" direto no navegador. Não há build, não há dependência de rede e não há necessidade de servidor HTTP.
 
 ## Acessibilidade
 
-Navegação completa por teclado, com foco visível em todos os controles interativos. O gráfico em SVG expõe `role` e `aria-label` descritivos por barra, para leitores de tela. A interface segue automaticamente o tema claro ou escuro do sistema operacional e respeita a preferência `prefers-reduced-motion`, desativando animações quando solicitado. Ações destrutivas (excluir sessão, remover matéria, substituir backup) exigem confirmação em dois passos antes de serem executadas.
+Navegação completa por teclado, com foco visível em todos os controles interativos. O gráfico em SVG expõe "role" e "aria-label" descritivos por barra, para leitores de tela. A interface segue automaticamente o tema claro ou escuro do sistema operacional e respeita a preferência "prefers-reduced-motion", desativando animações quando solicitado. Ações destrutivas (excluir sessão, remover matéria, substituir backup) exigem confirmação em dois passos antes de serem executadas.
 
 ## Processo de desenvolvimento
 
@@ -79,4 +78,4 @@ Parte da forma como conduzi essas interações veio de conceitos de engenharia d
 
 ## Deploy
 
-Publicado via GitHub Pages a partir da branch `main`.
+Publicado via GitHub Pages a partir da branch "main".
