@@ -514,15 +514,21 @@ updateHeaderClock();
 setInterval(updateHeaderClock,1000);
 
 /* ---------- Lofi ao vivo (somente áudio) ---------- */
-var LOFI_VIDEO_ID='rFZHOHl-L8A';
-var LOFI_SRC='https://www.youtube.com/embed/'+LOFI_VIDEO_ID+'?autoplay=1&controls=0&enablejsapi=1&playsinline=1';
+var LOFI_FALLBACK_ID='rFZHOHl-L8A';
+var lofiId=LOFI_FALLBACK_ID;
+try{
+  fetch('lofi.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+    if(j&&/^[A-Za-z0-9_-]{11}$/.test(j.id)) lofiId=j.id;
+  }).catch(function(){});
+}catch(e){}
+function lofiSrc(){return 'https://www.youtube.com/embed/'+lofiId+'?autoplay=1&controls=0&enablejsapi=1&playsinline=1';}
 var lofiPlaying=false;
 function lofiCmd(fn){
   var w=$('lofiFrame').contentWindow;
   if(w) w.postMessage(JSON.stringify({event:'command',func:fn,args:''}),'*');
 }
 function openLofi(){
-  $('lofiFrame').src=LOFI_SRC;
+  $('lofiFrame').src=lofiSrc();
   $('lofiPanel').hidden=false;
   $('lofiToggle').setAttribute('aria-expanded','true');
   lofiPlaying=true;$('lofiPlay').textContent='Pausar';
