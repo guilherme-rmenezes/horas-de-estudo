@@ -17,18 +17,18 @@
     <div class="topbar-right">
       <button type="button" id="lofiToggle" class="lofi-toggle" aria-expanded="false" aria-controls="lofiPanel">🎧 Lofi</button>
       <time class="live-clock" id="liveClock" aria-live="off"></time>
+      <div class="lofi-panel" id="lofiPanel" hidden>
+        <div class="lofi-bar">
+          <span class="lofi-title">Lofi Girl ao vivo</span>
+          <button type="button" class="lofi-btn" id="lofiPlay">Pausar</button>
+          <button type="button" class="lofi-btn" id="lofiClose">Fechar</button>
+        </div>
+        <div class="lofi-frame-wrap" aria-hidden="true">
+          <iframe id="lofiFrame" title="Lofi Girl ao vivo (áudio)" allow="autoplay; encrypted-media"></iframe>
+        </div>
+        <a class="lofi-link" href="https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live" target="_blank" rel="noopener noreferrer">Sem áudio? Abrir no YouTube</a>
+      </div>
     </div>
-  </div>
-  <div class="lofi-panel" id="lofiPanel" hidden>
-    <div class="lofi-bar">
-      <span class="lofi-title">Lofi Girl ao vivo</span>
-      <button type="button" class="lofi-btn" id="lofiPlay">Pausar</button>
-      <button type="button" class="lofi-btn" id="lofiClose">Fechar</button>
-    </div>
-    <div class="lofi-frame-wrap" aria-hidden="true">
-      <iframe id="lofiFrame" title="Lofi Girl ao vivo (áudio)" allow="autoplay; encrypted-media"></iframe>
-    </div>
-    <a class="lofi-link" href="https://www.youtube.com/channel/UCSJ4gkVC6NrvII8umztf0Ow/live" target="_blank" rel="noopener noreferrer">Sem áudio? Abrir a transmissão atual no YouTube</a>
   </div>
   <div id="warn" class="banner" hidden>Este navegador bloqueou o armazenamento local. Os dados valem só até fechar a página. Use o backup abaixo para não perder o histórico.</div>
 

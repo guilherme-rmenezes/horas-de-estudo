@@ -21,17 +21,17 @@ button,input{font:inherit;color:inherit}
 /* Hero */
 .brand{margin:0;font:600 15px/1.2 var(--display);color:var(--muted)}
 .topbar{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
-.topbar-right{display:flex;align-items:center;gap:12px}
+.topbar-right{position:relative;display:flex;align-items:center;gap:12px}
 .live-clock{font:500 13px var(--body);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .lofi-toggle{min-height:30px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:600 13px var(--body);cursor:pointer}
 .lofi-toggle[aria-expanded="true"]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.lofi-panel{margin:0 0 18px;max-width:360px;padding:8px 10px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.lofi-panel{position:absolute;right:0;top:calc(100% + 8px);z-index:15;width:230px;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:0 6px 20px rgba(0,0,0,.25)}
 .lofi-bar{display:flex;align-items:center;gap:8px}
-.lofi-title{flex:1;font-size:13px;font-weight:600}
-.lofi-btn{min-height:30px;padding:0 12px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:13px;font-weight:600;cursor:pointer}
+.lofi-title{flex:1;font-size:12px;font-weight:600;white-space:nowrap}
+.lofi-btn{min-height:26px;padding:0 9px;border-radius:7px;border:1px solid var(--line);background:transparent;color:var(--text);font-size:12px;font-weight:600;cursor:pointer}
 .lofi-frame-wrap{position:fixed;left:-400px;top:0;width:200px;height:200px;overflow:hidden;pointer-events:none}
 .lofi-frame-wrap iframe{width:100%;height:100%;border:0}
-.lofi-link{display:block;margin-top:6px;font-size:12px;color:var(--muted)}
+.lofi-link{display:block;margin-top:5px;font-size:11px;color:var(--muted)}
 .total{margin:10px 0 12px;font:800 clamp(46px,13vw,88px)/1 var(--display);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .total small{font-size:.38em;font-weight:600;letter-spacing:0;color:var(--muted);margin-left:.06em}
 .rankrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:14px}
